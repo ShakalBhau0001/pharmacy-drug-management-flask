@@ -1,3 +1,6 @@
+from datetime import datetime
+
+from core.config import DATE_FORMAT
 from core.database import get_connection
 
 
@@ -6,7 +9,7 @@ def place_order(uid, pid, quantity):
     try:
         row = conn.execute(
             """
-            SELECT p.price, i.sid
+            SELECT p.price, p.exp, i.sid
             FROM product p JOIN inventory i ON p.pid = i.pid
             WHERE p.pid = ?
         """,
@@ -14,6 +17,9 @@ def place_order(uid, pid, quantity):
         ).fetchone()
         if row is None:
             return False, "Product not found"
+
+        if row["exp"] < datetime.now().strftime(DATE_FORMAT):
+            return False, "This medicine has expired"
 
         # stock is reduced only if enough quantity is available
         cur = conn.execute(
@@ -30,7 +36,7 @@ def place_order(uid, pid, quantity):
         )
         conn.commit()
         return True, "Order placed"
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:
         conn.rollback()
         return False, "Database error: " + str(e)
     finally:
