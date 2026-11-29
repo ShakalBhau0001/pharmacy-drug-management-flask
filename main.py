@@ -1,8 +1,10 @@
-from flask import Flask, render_template, request, redirect, url_for, session, flash
+from datetime import datetime
 
-from core.config import SECRET_KEY, ACCOUNT_TYPES
+from flask import Flask, flash, redirect, render_template, request, session, url_for
+
+from core import orders, products, users, validators
+from core.config import ACCOUNT_TYPES, DATE_FORMAT, SECRET_KEY
 from core.database import init_db
-from core import validators, users, products, orders
 
 app = Flask(__name__)
 app.secret_key = SECRET_KEY
@@ -62,8 +64,13 @@ def register_customer():
 
         if not error:
             ok, message = users.register_customer(
-                form["uid"], pass1, form["fname"], form["lname"],
-                form["email"], form["address"], form["phno"],
+                form["uid"],
+                pass1,
+                form["fname"],
+                form["lname"],
+                form["email"],
+                form["address"],
+                form["phno"],
             )
             if ok:
                 flash(message, "success")
@@ -91,7 +98,11 @@ def register_seller():
 
         if not error:
             ok, message = users.register_seller(
-                form["uid"], pass1, form["name"], form["address"], form["phno"],
+                form["uid"],
+                pass1,
+                form["name"],
+                form["address"],
+                form["phno"],
             )
             if ok:
                 flash(message, "success")
@@ -122,7 +133,8 @@ def buy():
     if not is_logged_in("customer"):
         return redirect(url_for("login"))
 
-    return render_template("buy.html", items=products.get_all_products())
+    today = datetime.now().strftime(DATE_FORMAT)
+    return render_template("buy.html", items=products.get_all_products(), today=today)
 
 
 @app.route("/order", methods=["POST"])
@@ -166,7 +178,9 @@ def add_product():
         return redirect(url_for("login"))
 
     if request.method == "POST":
-        form = get_form("prname", "prid", "mfname", "mdate", "edate", "quantity", "price")
+        form = get_form(
+            "prname", "prid", "mfname", "mdate", "edate", "quantity", "price"
+        )
 
         error = validators.check_not_empty(form)
         if not error:
@@ -178,8 +192,14 @@ def add_product():
 
         if not error:
             ok, message = products.add_product(
-                session["user"], form["prid"], form["prname"], form["mfname"],
-                form["mdate"], form["edate"], int(form["price"]), int(form["quantity"]),
+                session["user"],
+                form["prid"],
+                form["prname"],
+                form["mfname"],
+                form["mdate"],
+                form["edate"],
+                int(form["price"]),
+                int(form["quantity"]),
             )
             if ok:
                 flash(message, "success")
@@ -205,12 +225,16 @@ def restock():
         if error:
             flash(error, "error")
         else:
-            ok, message = products.restock_product(session["user"], pid, int(quantity_text))
+            ok, message = products.restock_product(
+                session["user"], pid, int(quantity_text)
+            )
             flash(message, "success" if ok else "error")
 
         return redirect(url_for("restock"))
 
-    return render_template("restock.html", items=products.get_seller_products(session["user"]))
+    return render_template(
+        "restock.html", items=products.get_seller_products(session["user"])
+    )
 
 
 @app.route("/logout")
