@@ -1,7 +1,7 @@
 from core import orders, products, users
 from core.database import get_connection, init_db
 
-# Sample data for testing
+# Sample data for testing. Run once: python sample_data.py
 
 sellers = [
     # id, password, name, address, phone
@@ -11,111 +11,23 @@ sellers = [
 
 customers = [
     # id, password, first name, last name, email, address, phone
-    (
-        "cust1",
-        "1234",
-        "Rahul",
-        "Patil",
-        "rahul@example.com",
-        "Sangola, Solapur",
-        "9123456780",
-    ),
-    (
-        "cust2",
-        "1234",
-        "Sneha",
-        "Jadhav",
-        "sneha@example.com",
-        "Pandharpur, Solapur",
-        "9234567801",
-    ),
+    ("cust1", "1234", "Rahul", "Patil", "rahul@example.com", "Sangola, Solapur", "9123456780"),
+    ("cust2", "1234", "Sneha", "Jadhav", "sneha@example.com", "Pandharpur, Solapur", "9234567801"),
     ("cust3", "1234", "Amit", "Kulkarni", "amit@example.com", "Pune", "9345678012"),
 ]
 
 items = [
     # seller, pid, name, manufacturer, mfg date, exp date, price, quantity
-    (
-        "seller1",
-        "P101",
-        "Paracetamol 500mg",
-        "Cipla",
-        "2026-01-10",
-        "2028-01-09",
-        25,
-        200,
-    ),
-    (
-        "seller1",
-        "P102",
-        "Cetirizine 10mg",
-        "Sun Pharma",
-        "2026-02-05",
-        "2028-02-04",
-        18,
-        150,
-    ),
-    (
-        "seller1",
-        "P103",
-        "Amoxicillin 250mg",
-        "Lupin",
-        "2026-03-15",
-        "2028-03-14",
-        60,
-        80,
-    ),
-    (
-        "seller1",
-        "P104",
-        "Azithromycin 500mg",
-        "Zydus",
-        "2026-01-20",
-        "2028-01-19",
-        95,
-        60,
-    ),
-    (
-        "seller1",
-        "P105",
-        "Pantoprazole 40mg",
-        "Alkem",
-        "2026-04-01",
-        "2028-03-31",
-        45,
-        120,
-    ),
-    (
-        "seller2",
-        "P201",
-        "Ibuprofen 400mg",
-        "Abbott",
-        "2026-02-12",
-        "2028-02-11",
-        30,
-        100,
-    ),
+    ("seller1", "P101", "Paracetamol 500mg", "Cipla", "2026-01-10", "2028-01-09", 25, 200),
+    ("seller1", "P102", "Cetirizine 10mg", "Sun Pharma", "2026-02-05", "2028-02-04", 18, 150),
+    ("seller1", "P103", "Amoxicillin 250mg", "Lupin", "2026-03-15", "2028-03-14", 60, 80),
+    ("seller1", "P104", "Azithromycin 500mg", "Zydus", "2026-01-20", "2028-01-19", 95, 60),
+    ("seller1", "P105", "Pantoprazole 40mg", "Alkem", "2026-04-01", "2028-03-31", 45, 120),
+    ("seller2", "P201", "Ibuprofen 400mg", "Abbott", "2026-02-12", "2028-02-11", 30, 100),
     ("seller2", "P202", "Metformin 500mg", "USV", "2026-03-01", "2028-02-29", 22, 90),
-    (
-        "seller2",
-        "P203",
-        "Vitamin C 500mg",
-        "Himalaya",
-        "2026-05-10",
-        "2028-05-09",
-        40,
-        250,
-    ),
+    ("seller2", "P203", "Vitamin C 500mg", "Himalaya", "2026-05-10", "2028-05-09", 40, 250),
     ("seller2", "P204", "ORS Powder", "Electral", "2026-06-01", "2027-12-31", 15, 300),
-    (
-        "seller2",
-        "P205",
-        "Cough Syrup 100ml",
-        "Dabur",
-        "2026-04-18",
-        "2027-10-17",
-        85,
-        5,
-    ),
+    ("seller2", "P205", "Cough Syrup 100ml", "Dabur", "2026-04-18", "2027-10-17", 85, 5),
 ]
 
 # customer, product id, quantity
