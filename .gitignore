@@ -1,5 +1,7 @@
 __pycache__/
 *.pyc
 pharmacy.db
+.secret_key
 venv/
+.venv/
 .env
