@@ -2,6 +2,7 @@ from datetime import datetime
 
 from core.config import (
     DATE_FORMAT,
+    FIELD_LABELS,
     MAX_PHONE_LENGTH,
     MAX_PRICE,
     MAX_QUANTITY,
@@ -11,7 +12,7 @@ from core.config import (
 
 
 def check_phone(phno):
-    if not phno.isdigit():
+    if not (phno.isascii() and phno.isdigit()):
         return "Phone number must contain digits only"
     if len(phno) < MIN_PHONE_LENGTH or len(phno) > MAX_PHONE_LENGTH:
         return "Phone number must be %d to %d digits" % (
@@ -29,17 +30,16 @@ def check_email(email):
 
 def check_passwords(pass1, pass2):
     if len(pass1) < MIN_PASSWORD_LENGTH:
-        return "Password must be at least %d characters" % MIN_PASSWORD_LENGTH  # noqa: UP031
+        return "Password must be at least %d characters" % MIN_PASSWORD_LENGTH
     if pass1 != pass2:
         return "Passwords do not match"
     return ""
 
 
 def check_not_empty(fields):
-    # fields is a dict of label -> value
-    for label in fields:
-        if fields[label].strip() == "":
-            return label + " is required"
+    for name in fields:
+        if fields[name].strip() == "":
+            return FIELD_LABELS.get(name, name) + " is required"
     return ""
 
 
@@ -55,7 +55,7 @@ def check_quantity(text):
     if number is None or number <= 0:
         return "Quantity must be a whole number greater than 0"
     if number > MAX_QUANTITY:
-        return "Quantity cannot be more than %d" % MAX_QUANTITY  # noqa: UP031
+        return "Quantity cannot be more than %d" % MAX_QUANTITY
     return ""
 
 
@@ -64,14 +64,17 @@ def check_price(text):
     if number is None or number <= 0:
         return "Price must be a whole number greater than 0"
     if number > MAX_PRICE:
-        return "Price cannot be more than %d" % MAX_PRICE  # noqa: UP031
+        return "Price cannot be more than %d" % MAX_PRICE
     return ""
 
 
 def check_date(text, label):
     try:
-        datetime.strptime(text, DATE_FORMAT)
+        parsed = datetime.strptime(text, DATE_FORMAT)
     except ValueError:
+        return "Invalid %s, use YYYY-MM-DD" % label
+
+    if parsed.strftime(DATE_FORMAT) != text:
         return "Invalid %s, use YYYY-MM-DD" % label
     return ""
 
