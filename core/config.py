@@ -17,3 +17,11 @@ ORDER_ID_START = 1000
 
 # Account types shown on the login page
 ACCOUNT_TYPES = {"customer": "Customer", "seller": "Seller"}
+
+FIELD_LABELS = {
+    "fname": "First name", "lname": "Last name", "email": "Email",
+    "phno": "Phone number", "address": "Address", "uid": "User ID",
+    "name": "Name", "prname": "Product name", "prid": "Product ID",
+    "mfname": "Manufacturer", "mdate": "Manufacture date",
+    "edate": "Expiry date", "quantity": "Quantity", "price": "Price",
+}
